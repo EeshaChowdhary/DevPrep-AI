@@ -1,12 +1,14 @@
-﻿from fastapi import FastAPI
+from fastapi import FastAPI
 
 from app.core.config import settings
-from app.db import base  # noqa: F401  (import triggers all models to register with SQLAlchemy)
+from app.db import base  # noqa: F401
 from app.api.v1.auth import router as auth_router
+from app.api.v1.topics import router as topics_router
 
 app = FastAPI(title=settings.APP_NAME)
 
 app.include_router(auth_router)
+app.include_router(topics_router)
 
 
 @app.get("/health")
