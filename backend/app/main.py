@@ -6,6 +6,7 @@ from app.api.v1.auth import router as auth_router
 from app.api.v1.topics import router as topics_router
 from app.api.v1.notes import router as notes_router
 from app.api.v1.flashcards import router as flashcards_router
+from app.api.v1.quizzes import router as quizzes_router
 
 app = FastAPI(title=settings.APP_NAME)
 
@@ -13,6 +14,7 @@ app.include_router(auth_router)
 app.include_router(topics_router)
 app.include_router(notes_router)
 app.include_router(flashcards_router)
+app.include_router(quizzes_router)
 
 
 @app.get("/health")
