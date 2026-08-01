@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from datetime import datetime
 from typing import TYPE_CHECKING
 
@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from app.models.achievement import UserAchievement
     from app.models.study_plan import StudyPlan
     from app.models.ai_chat import AIChatHistory
+    from app.models.flashcard_progress import FlashcardProgress
 
 
 class User(Base):
@@ -44,3 +45,4 @@ class User(Base):
     achievements: Mapped[list["UserAchievement"]] = relationship(back_populates="user")
     study_plans: Mapped[list["StudyPlan"]] = relationship(back_populates="user")
     ai_chats: Mapped[list["AIChatHistory"]] = relationship(back_populates="user")
+    flashcard_progress_records: Mapped[list["FlashcardProgress"]] = relationship(back_populates="user")

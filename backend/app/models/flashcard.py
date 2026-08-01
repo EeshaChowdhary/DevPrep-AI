@@ -1,4 +1,4 @@
-﻿import uuid
+import uuid
 from typing import TYPE_CHECKING
 
 from sqlalchemy import Text, Integer, ForeignKey
@@ -9,6 +9,7 @@ from app.models.enums import CardDifficulty
 
 if TYPE_CHECKING:
     from app.models.topic import Topic
+    from app.models.flashcard_progress import FlashcardProgress
 
 
 class Flashcard(Base):
@@ -24,3 +25,6 @@ class Flashcard(Base):
     display_order: Mapped[int] = mapped_column(Integer, default=0)
 
     topic: Mapped["Topic"] = relationship(back_populates="flashcards")
+    progress_records: Mapped[list["FlashcardProgress"]] = relationship(
+        back_populates="flashcard", cascade="all, delete-orphan"
+    )

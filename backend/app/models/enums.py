@@ -1,4 +1,4 @@
-﻿import enum
+import enum
 
 
 class TopicDifficulty(str, enum.Enum):
@@ -29,3 +29,9 @@ class PlanType(str, enum.Enum):
 class ChatRole(str, enum.Enum):
     USER = "USER"
     ASSISTANT = "ASSISTANT"
+
+
+class FlashcardStatus(str, enum.Enum):
+    UNSEEN = "UNSEEN"
+    KNOWN = "KNOWN"
+    REVIEW_AGAIN = "REVIEW_AGAIN"
