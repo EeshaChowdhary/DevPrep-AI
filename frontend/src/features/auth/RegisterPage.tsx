@@ -3,7 +3,9 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useNavigate, Link } from "react-router-dom";
+import { Mail, Lock, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AuthLayout } from "@/components/auth/AuthLayout";
 import { useAuth } from "@/context/AuthContext";
 import { registerUser, loginUser } from "@/api/auth";
 
@@ -42,54 +44,66 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <form
-        onSubmit={handleSubmit(onSubmit)}
-        className="bg-card p-8 rounded-lg w-full max-w-sm flex flex-col gap-4"
-      >
-        <h1 className="text-2xl font-bold text-primary mb-2">Create account</h1>
+    <AuthLayout>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Create your account</h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            Start building your interview prep streak.
+          </p>
+        </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label className="text-sm text-foreground">Email</label>
-          <input
-            type="email"
-            {...register("email")}
-            className="bg-muted text-foreground rounded-md px-3 py-2 outline-none border border-border focus:border-primary"
-          />
+          <div className="relative">
+            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+            <input
+              type="email"
+              autoComplete="email"
+              {...register("email")}
+              className="w-full bg-muted text-foreground rounded-md pl-9 pr-3 py-2 outline-none border border-border focus:border-primary transition-colors"
+            />
+          </div>
           {errors.email && (
             <span className="text-destructive text-xs">{errors.email.message}</span>
           )}
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label className="text-sm text-foreground">Username</label>
-          <input
-            type="text"
-            {...register("username")}
-            className="bg-muted text-foreground rounded-md px-3 py-2 outline-none border border-border focus:border-primary"
-          />
+          <div className="relative">
+            <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+            <input
+              type="text"
+              autoComplete="username"
+              {...register("username")}
+              className="w-full bg-muted text-foreground rounded-md pl-9 pr-3 py-2 outline-none border border-border focus:border-primary transition-colors"
+            />
+          </div>
           {errors.username && (
             <span className="text-destructive text-xs">{errors.username.message}</span>
           )}
         </div>
 
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1.5">
           <label className="text-sm text-foreground">Password</label>
-          <input
-            type="password"
-            {...register("password")}
-            className="bg-muted text-foreground rounded-md px-3 py-2 outline-none border border-border focus:border-primary"
-          />
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+            <input
+              type="password"
+              autoComplete="new-password"
+              {...register("password")}
+              className="w-full bg-muted text-foreground rounded-md pl-9 pr-3 py-2 outline-none border border-border focus:border-primary transition-colors"
+            />
+          </div>
           {errors.password && (
             <span className="text-destructive text-xs">{errors.password.message}</span>
           )}
         </div>
 
-        {serverError && (
-          <p className="text-destructive text-sm">{serverError}</p>
-        )}
+        {serverError && <p className="text-destructive text-sm">{serverError}</p>}
 
-        <Button type="submit" disabled={isSubmitting} className="mt-2">
+        <Button type="submit" disabled={isSubmitting} className="mt-1">
           {isSubmitting ? "Creating account..." : "Create account"}
         </Button>
 
@@ -100,6 +114,6 @@ export function RegisterPage() {
           </Link>
         </p>
       </form>
-    </div>
+    </AuthLayout>
   );
 }

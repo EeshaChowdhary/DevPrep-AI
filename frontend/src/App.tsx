@@ -3,26 +3,13 @@ import { useAuth } from "@/context/AuthContext";
 import { LoginPage } from "@/features/auth/LoginPage";
 import { RegisterPage } from "@/features/auth/RegisterPage";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
-
-function HomePage() {
-  const { user, logout } = useAuth();
-  return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-bold text-primary">Home</h1>
-      <div className="text-foreground text-center">
-        <p>Logged in as: {user?.username}</p>
-        <p>Email: {user?.email}</p>
-        <button onClick={logout} className="mt-2 text-secondary underline">
-          Logout
-        </button>
-      </div>
-    </div>
-  );
-}
+import { LearningHubPage } from "@/features/topics/LearningHubPage";
+import { TopicDetailPage } from "@/features/topics/TopicDetailPage";
+import { DashboardPage } from "@/features/dashboard/DashboardPage";
+import { AchievementsPage } from "@/features/achievements/AchievementsPage";
 
 function App() {
   const { isLoading } = useAuth();
-
   if (isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
@@ -30,7 +17,6 @@ function App() {
       </div>
     );
   }
-
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
@@ -39,12 +25,35 @@ function App() {
         path="/"
         element={
           <ProtectedRoute>
-            <HomePage />
+            <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/topics"
+        element={
+          <ProtectedRoute>
+            <LearningHubPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/topics/:topicId"
+        element={
+          <ProtectedRoute>
+            <TopicDetailPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/achievements"
+        element={
+          <ProtectedRoute>
+            <AchievementsPage />
           </ProtectedRoute>
         }
       />
     </Routes>
   );
 }
-
 export default App;
