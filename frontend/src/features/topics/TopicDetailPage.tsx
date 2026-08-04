@@ -9,6 +9,7 @@ import { fetchNotesByTopic } from "@/api/notes";
 import { FlashcardDeck } from "@/features/flashcards/FlashcardDeck";
 import { QuizRunner } from "@/features/quizzes/QuizRunner";
 import { markTopicVisited, markNoteRead } from "@/utils/localProgress";
+import { AskMentorButton } from "@/components/ai/AskMentorButton";
 
 const difficultyStyle: Record<string, string> = {
   BEGINNER: "bg-success/10 text-success",
@@ -63,7 +64,15 @@ export function TopicDetailPage() {
 
         <div className="relative max-w-4xl mx-auto px-6 py-10">
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-            <h1 className="text-3xl font-bold text-foreground mb-2">{topic?.title}</h1>
+            <div className="flex items-center justify-between mb-2">
+              <h1 className="text-3xl font-bold text-foreground">{topic?.title}</h1>
+              {topic && (
+                <AskMentorButton
+                  label="Explain this topic"
+                  prompt={"Explain " + topic.title + " to a complete beginner with a simple example."}
+                />
+              )}
+            </div>
             <div className="flex items-center gap-3 mb-8">
               <span
                 className={
@@ -109,8 +118,14 @@ export function TopicDetailPage() {
                     <div className="w-8 h-8 rounded-md bg-primary/10 text-primary flex items-center justify-center shrink-0">
                       <FileText size={16} />
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-foreground">{note.title}</h3>
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-semibold text-foreground">{note.title}</h3>
+                        <AskMentorButton
+                          label="Simplify"
+                          prompt={"Simplify and summarize this note in 3-4 short sentences: " + note.content}
+                        />
+                      </div>
                       {note.summary && (
                         <p className="text-sm text-muted-foreground mt-1">{note.summary}</p>
                       )}

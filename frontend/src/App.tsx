@@ -7,6 +7,7 @@ import { LearningHubPage } from "@/features/topics/LearningHubPage";
 import { TopicDetailPage } from "@/features/topics/TopicDetailPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { AchievementsPage } from "@/features/achievements/AchievementsPage";
+import { AIMentorPanel } from "@/components/ai/AIMentorPanel";
 
 function App() {
   const { isLoading } = useAuth();
@@ -18,42 +19,45 @@ function App() {
     );
   }
   return (
-    <Routes>
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/register" element={<RegisterPage />} />
-      <Route
-        path="/"
-        element={
-          <ProtectedRoute>
-            <DashboardPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/topics"
-        element={
-          <ProtectedRoute>
-            <LearningHubPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/topics/:topicId"
-        element={
-          <ProtectedRoute>
-            <TopicDetailPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/achievements"
-        element={
-          <ProtectedRoute>
-            <AchievementsPage />
-          </ProtectedRoute>
-        }
-      />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+        <Route
+          path="/"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/topics"
+          element={
+            <ProtectedRoute>
+              <LearningHubPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/topics/:topicId"
+          element={
+            <ProtectedRoute>
+              <TopicDetailPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/achievements"
+          element={
+            <ProtectedRoute>
+              <AchievementsPage />
+            </ProtectedRoute>
+          }
+        />
+      </Routes>
+      <AIMentorPanel />
+    </>
   );
 }
 export default App;
