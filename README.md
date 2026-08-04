@@ -38,6 +38,9 @@ It provides features like notes, flashcards, quizzes, AI assistance, and persona
 ### Home Dashboard
 ![Home](images/home.png)
 
+### 📚 Learning Hub
+![Learning Hub](images/learning-hub.png)
+
 ### Notes
 ![Notes](images/notes.png)
 
