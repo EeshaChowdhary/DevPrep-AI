@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Shuffle, ChevronLeft, ChevronRight, Check, RotateCcw } from "lucide-react";
 import { fetchFlashcardsByTopic, markFlashcardStatus } from "@/api/flashcards";
 import type { Flashcard } from "@/types/flashcard";
@@ -142,3 +142,4 @@ export function FlashcardDeck({ topicId }: { topicId: string }) {
     </div>
   );
 }
+

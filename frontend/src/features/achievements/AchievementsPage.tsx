@@ -70,6 +70,15 @@ export function AchievementsPage() {
     },
     {
       icon: Flame,
+      title: "Completed 5 Quizzes",
+      description: "Submit 5 quiz attempts, any score",
+      progress: quizzesCompleted,
+      target: 5,
+      unlocked: quizzesCompleted >= 5,
+      source: "from your account",
+    },
+    {
+      icon: Flame,
       title: "Completed All Topics",
       description: "Visit every topic in the Learning Hub",
       progress: topicsVisited,
