@@ -66,14 +66,8 @@ The project also includes an automated QA testing suite built with Python, Pytes
 - Docker Desktop
 - Groq API key (required for AI features)
 
-### 1. Clone the repository
 
-```bash
-git clone https://github.com/EeshaChowdhary/DevPrep-AI.git
-cd DevPrep-AI
-```
-
-### 2. Configure environment variables
+### 1. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -84,26 +78,26 @@ GROQ_API_KEY=your-groq-api-key
 
 Keep your `.env` file private. Never commit API keys or secrets to GitHub.
 
-### 3. Start the application
+### 2. Start the application
 
 ```bash
 docker compose up --build -d
 ```
 
-### 4. Run database migrations
+### 3. Run database migrations
 
 ```bash
 docker compose exec backend alembic upgrade head
 ```
 
-### 5. Load sample data
+### 4. Load sample data
 
 ```bash
 docker compose exec backend python scripts/seed_categories.py
 docker compose exec backend python scripts/seed_content.py
 ```
 
-### 6. Access the application
+### 5. Access the application
 
 | Service | URL |
 |---|---|
