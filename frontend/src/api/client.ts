@@ -1,3 +1,4 @@
+
 import axios from "axios";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
@@ -20,10 +21,15 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    if (
+      error.response &&
+      error.response.status === 401 &&
+      error.config?.url !== "/api/v1/auth/login"
+    ) {
       localStorage.removeItem("access_token");
       window.location.href = "/login";
     }
+
     return Promise.reject(error);
   }
 );
